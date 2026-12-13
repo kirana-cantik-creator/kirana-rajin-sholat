@@ -12,6 +12,8 @@ dependencies:
   timezone: ^0.9.4
   geolocator: ^13.0.1
   shared_preferences: ^2.3.2
+dependency_overrides:
+  geolocator_android: 4.6.1
 flutter:
   uses-material-design: true
   assets:
