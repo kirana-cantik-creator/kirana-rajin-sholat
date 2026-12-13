@@ -1,0 +1,36 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Susun folder
+        run: |
+          mkdir -p lib assets tool
+          if [ -f main.dart ]; then mv main.dart lib/main.dart; fi
+          if [ -f index.html ]; then mv index.html assets/index.html; fi
+          if [ -f patch_android.py ]; then mv patch_android.py tool/patch_android.py; fi
+          if [ -f adzan.mp3 ]; then mv adzan.mp3 assets/adzan.mp3; fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.5'
+          channel: stable
+      - run: flutter create --platforms=android --org com.kirana --project-name kirana_rajin_sholat .
+      - run: python3 tool/patch_android.py
+      - run: flutter pub get
+      - name: Build APK
+        run: |
+          if [ -f assets/adzan.mp3 ]; then A=true; else A=false; fi
+          flutter build apk --release --dart-define=ADZAN=$A
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kirana-rajin-sholat-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
