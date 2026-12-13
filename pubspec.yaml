@@ -1,0 +1,18 @@
+name: kirana_rajin_sholat
+description: Pendamping ibadah harian - jadwal sholat, alarm, dzikir, hadis.
+publish_to: none
+version: 0.6.0+6
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.9.0
+  flutter_local_notifications: ^17.2.4
+  timezone: ^0.9.4
+  geolocator: ^13.0.1
+  shared_preferences: ^2.3.2
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/index.html
